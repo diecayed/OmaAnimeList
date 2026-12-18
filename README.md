@@ -30,6 +30,13 @@ So I built the one I wanted to use every day. OmaAnimeList follows how MyAnimeLi
 scores, same order, same data, and then fixes everything that annoyed me along the way. If you give it a week,
 I'm confident you won't go back.
 
+### Why "Oma"?
+
+It comes from [Omarchy](https://github.com/basecamp/omarchy), the Linux setup I use every day. OAL's whole interface is
+built on my own Omarchy-inspired UI library: monospace type, sharp frames, keyboard-like keys, and Tokyo Night
+colors at its heart. It's opinionated on purpose. If you like how Omarchy feels on a desktop, you'll feel right at
+home here.
+
 ## What's inside
 
 <table>
