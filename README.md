@@ -94,9 +94,13 @@ get a notification when someone replies.
 
 </details>
 
-## Ten themes, all free
+## Seventeen themes, all free
 
 <p align="center"><img src="assets/holiday/themes.webp" width="100%" alt="The same page in ten different themes"></p>
+
+Seven of them are new in 0.18.1: MyAnimeList's own look in light and dark, and some for the holidays.
+
+<p align="center"><img src="assets/holiday/themes-new.webp" width="100%" alt="Seven phones in the new themes: MyAnimeList light and dark, New Year's Morning, New Year's Eve, Lunar New Year, Valentine's Day and Halloween"></p>
 
 Every phone on this page is wearing Pine, because look at it, it was made for December. If you have an OLED screen
 there's a true black switch too.
