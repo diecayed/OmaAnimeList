@@ -1,0 +1,80 @@
+# Only the newest release keeps its APK. Before an old one goes, its download count is written down on the "stats"
+# branch, so the badge in the README keeps the total of every version there has ever been.
+name: Downloads
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/downloads.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: downloads
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Wait for the new APK
+        if: github.event_name == 'release'
+        run: |
+          # The release is made first and its APK is uploaded a moment later.
+          for _ in $(seq 40); do
+            gh api "repos/$REPO/releases/latest" --jq '.assets[].name' | grep -q '\.apk$' && exit 0
+            sleep 15
+          done
+          echo "No APK on the newest release; nothing is deleted in this run."
+
+      - name: Count, write down, clean up
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/releases?per_page=100" | jq -s 'add | map(select(.draft | not))' > releases.json
+          latest=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+
+          remote="https://x-access-token:$GH_TOKEN@github.com/$REPO.git"
+          if git ls-remote --exit-code "$remote" refs/heads/stats > /dev/null; then
+            git clone -q --depth 1 --branch stats "$remote" stats
+          else
+            git init -q -b stats stats
+            git -C stats remote add origin "$remote"
+            echo '{}' > stats/downloads.json
+          fi
+
+          # The highest count seen of each version stands, also once its APK is gone.
+          jq --slurpfile releases releases.json '
+            reduce $releases[0][] as $r (.;
+              ([$r.assets[] | select(.name | endswith(".apk")) | .download_count] | add // 0) as $n
+              | .[$r.tag_name] = ([.[$r.tag_name] // 0, $n] | max))
+          ' stats/downloads.json > next.json
+          mv next.json stats/downloads.json
+          jq '{schemaVersion: 1, label: "downloads", message: ([.[]] | add | tostring)}' stats/downloads.json > stats/badge.json
+          cat stats/downloads.json stats/badge.json
+
+          cd stats
+          git add downloads.json badge.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=diecayed -c user.email=252911763+diecayed@users.noreply.github.com commit -qm "$(jq -r .message badge.json) downloads"
+            git push -q origin stats
+          fi
+          cd ..
+
+          # Nothing is deleted before the counts are safe, or while the newest release has no APK of its own.
+          if ! jq -e --arg t "$latest" 'any(.[]; .tag_name == $t and any(.assets[]; .name | endswith(".apk")))' releases.json > /dev/null; then
+            echo "$latest has no APK yet; the older ones stay."
+            exit 0
+          fi
+          jq -r --arg t "$latest" '.[] | select(.tag_name != $t) | .assets[] | select(.name | endswith(".apk")) | "\(.id) \(.name)"' releases.json |
+            while read -r id name; do
+              echo "Deleting $name"
+              gh api -X DELETE "repos/$REPO/releases/assets/$id"
+            done
