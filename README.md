@@ -8,7 +8,7 @@ Your lists, every season, the forum and your whole MyAnimeList profile in one fa
 I make it by myself, it's completely free, and yes, the README is wearing a jumper until January.
 
 [![Latest release](https://img.shields.io/github/v/release/diecayed/OmaAnimeList?style=for-the-badge&label=release&color=c8362f&labelColor=0f3625)](https://github.com/diecayed/OmaAnimeList/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/diecayed/OmaAnimeList/total?style=for-the-badge&color=e9b44c&labelColor=0f3625)](https://github.com/diecayed/OmaAnimeList/releases)
+[![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdiecayed%2FOmaAnimeList%2Fstats%2Fbadge.json&style=for-the-badge&color=e9b44c&labelColor=0f3625)](https://github.com/diecayed/OmaAnimeList/releases)
 [![Android 10+](https://img.shields.io/badge/Android-10%2B-7fc79a?style=for-the-badge&labelColor=0f3625&logo=android&logoColor=white)](#install)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&labelColor=0f3625&logo=discord&logoColor=white)](https://discord.gg/f8jpPUuneA)
 

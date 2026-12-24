@@ -8,7 +8,7 @@ Your lists, every season, the forum, characters, voice actors and your whole MAL
 in one fast, native app. Free. No ads. No catch.
 
 [![Latest release](https://img.shields.io/github/v/release/diecayed/OmaAnimeList?style=for-the-badge&label=release&color=7aa2f7&labelColor=1a1b26)](https://github.com/diecayed/OmaAnimeList/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/diecayed/OmaAnimeList/total?style=for-the-badge&color=9ece6a&labelColor=1a1b26)](https://github.com/diecayed/OmaAnimeList/releases)
+[![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdiecayed%2FOmaAnimeList%2Fstats%2Fbadge.json&style=for-the-badge&color=9ece6a&labelColor=1a1b26)](https://github.com/diecayed/OmaAnimeList/releases)
 [![Android 10+](https://img.shields.io/badge/Android-10%2B-bb9af7?style=for-the-badge&labelColor=1a1b26&logo=android&logoColor=white)](#)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&labelColor=1a1b26&logo=discord&logoColor=white)](https://discord.gg/f8jpPUuneA)
 
