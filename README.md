@@ -13,6 +13,8 @@ I make it by myself, it's completely free, and yes, the README is wearing a jump
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&labelColor=0f3625&logo=discord&logoColor=white)](https://discord.gg/f8jpPUuneA)
 
 <a href="https://github.com/diecayed/OmaAnimeList/releases/latest"><img src="assets/holiday/download.webp" height="84" alt="Download the APK"></a>
+<br>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dev.appanime%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdiecayed%2FOmaAnimeList%22%2C%22author%22%3A%22diecayed%22%2C%22name%22%3A%22OmaAnimeList%22%7D"><img src="assets/obtainium.png" height="52" alt="Get it on Obtainium"></a>
 
 </div>
 
